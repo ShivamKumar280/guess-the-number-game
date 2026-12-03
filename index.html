@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fun Guess Higher or Lower number game built with HTML, CSS and JavaScript.">
+  <title>Guess the Number | Higher or Lower</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand-mark">?</div>
+      <div>
+        <p class="eyebrow">A MINI CODING ARCADE</p>
+        <h1>Guess the Number</h1>
+      </div>
+      <span class="level-pill">LEVEL 01</span>
+    </header>
+
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="intro">
+        <p class="eyebrow">THINK • GUESS • WIN</p>
+        <h2 id="game-title">Can you find my number?</h2>
+        <p class="subtitle">I'm thinking of a number between <strong>1 and 100</strong>. Find it with as few guesses as possible!</p>
+      </div>
+
+      <div class="range-row" aria-label="Number range">
+        <span>1</span><div class="range-line"><span></span></div><span>100</span>
+      </div>
+
+      <form id="guess-form" class="guess-form">
+        <label for="guess-input">Your guess</label>
+        <div class="input-row">
+          <input id="guess-input" type="number" min="1" max="100" placeholder="Enter a number" autocomplete="off" required>
+          <button type="submit" id="guess-button">Guess it <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+
+      <div class="status-panel" aria-live="polite">
+        <div class="status-icon" id="status-icon">?</div>
+        <div>
+          <p class="status-title" id="status-title">Ready when you are!</p>
+          <p class="status-message" id="status-message">Enter a number and I'll tell you if it's higher or lower.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box"><span class="stat-label">ATTEMPTS</span><strong id="attempts">0</strong></div>
+        <div class="stat-box"><span class="stat-label">BEST RESULT</span><strong id="best-result">—</strong></div>
+        <div class="stat-box"><span class="stat-label">PRIZE</span><strong id="prize-status">Locked</strong></div>
+      </div>
+
+      <button type="button" class="reset-button" id="reset-button">↻ New game</button>
+    </section>
+
+    <footer>
+      <p>Built with <span aria-label="love">♥</span> using HTML, CSS & JavaScript</p>
+      <p class="footer-note">A browser game inspired by LeetCode 374</p>
+    </footer>
+  </main>
+
+  <div class="celebration hidden" id="celebration" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="celebration-card">
+      <button class="close-button" id="close-celebration" aria-label="Close celebration">×</button>
+      <div class="character" aria-hidden="true">
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✧</div>
+        <div class="girl">
+          <div class="hair"></div>
+          <div class="face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="smile"></span></div>
+          <div class="neck"></div>
+          <div class="body"><span class="arm arm-left"></span><span class="arm arm-right"></span></div>
+        </div>
+        <div class="character-shadow"></div>
+      </div>
+      <p class="eyebrow" id="celebration-eyebrow">YOU DID IT!</p>
+      <h2 id="celebration-title">Amazing guess!</h2>
+      <p id="celebration-message">You found the number. Great work!</p>
+      <div class="gold-prize hidden" id="gold-prize">
+        <span class="coin">★</span>
+        <span><strong>GOLD JACKPOT!</strong><small>One-guess wonder</small></span>
+      </div>
+      <button type="button" class="play-again-button" id="play-again-button">Play again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #151d33;
+  --panel-light: #1d2944;
+  --text: #f4f7ff;
+  --muted: #9ba8c4;
+  --cyan: #67e8f9;
+  --purple: #a78bfa;
+  --gold: #f8c95c;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 16px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, #273366 0, transparent 32%),
+    radial-gradient(circle at 85% 80%, #31245a 0, transparent 30%),
+    var(--bg);
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+.game-shell { width: min(100%, 620px); }
+.topbar { display: flex; align-items: center; gap: 13px; margin: 0 4px 22px; }
+.brand-mark {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 15px; font: 700 28px 'Space Grotesk', sans-serif;
+  color: #10182b; background: linear-gradient(135deg, var(--cyan), var(--purple));
+  box-shadow: 0 8px 25px #67e8f933;
+}
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 0; font: 700 21px 'Space Grotesk', sans-serif; }
+.eyebrow { margin: 0 0 4px; color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.level-pill { margin-left: auto; padding: 7px 11px; border: 1px solid #ffffff20; border-radius: 99px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.game-card {
+  padding: clamp(22px, 5vw, 38px); border: 1px solid #ffffff18; border-radius: 27px;
+  background: linear-gradient(145deg, #1b2540ee, #11192dee);
+  box-shadow: 0 25px 80px #0007, inset 0 1px #ffffff0d;
+}
+.intro { text-align: center; }
+.intro h2 { margin: 9px 0; font: 700 clamp(25px, 5vw, 34px) 'Space Grotesk', sans-serif; }
+.subtitle { max-width: 420px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.subtitle strong { color: var(--text); }
+.range-row { display: flex; align-items: center; gap: 13px; margin: 30px 0; color: var(--muted); font-weight: 700; font-size: 12px; }
+.range-line { height: 6px; flex: 1; border-radius: 20px; background: linear-gradient(90deg, var(--cyan), var(--purple)); position: relative; }
+.range-line span { position: absolute; width: 12px; height: 12px; border: 3px solid #17213a; border-radius: 50%; background: white; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.guess-form label { display: block; margin-bottom: 9px; color: #dbe5ff; font-size: 12px; font-weight: 700; }
+.input-row { display: flex; gap: 10px; }
+input {
+  width: 100%; min-width: 0; padding: 15px 16px; border: 1px solid #ffffff20; border-radius: 13px;
+  outline: none; color: var(--text); background: #0c1428; font-size: 15px; transition: border .2s, box-shadow .2s;
+}
+input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px #67e8f922; }
+button { border: 0; border-radius: 13px; font-weight: 800; transition: transform .18s, filter .18s; }
+button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+button:active { transform: translateY(0); }
+#guess-button, .play-again-button { flex: 0 0 auto; padding: 0 20px; color: #11182a; background: linear-gradient(135deg, var(--cyan), #a5b4fc); }
+#guess-button span { margin-left: 7px; font-size: 18px; }
+.status-panel { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding: 15px; min-height: 76px; border: 1px solid #ffffff12; border-radius: 15px; background: #ffffff06; }
+.status-icon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 12px; color: var(--cyan); background: #67e8f91a; font: 700 21px 'Space Grotesk', sans-serif; }
+.status-title { margin: 0 0 3px; font-size: 13px; font-weight: 800; }
+.status-message { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 17px; }
+.stat-box { padding: 13px; border: 1px solid #ffffff12; border-radius: 13px; background: #ffffff05; }
+.stat-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.stat-box strong { font: 700 18px 'Space Grotesk', sans-serif; }
+#prize-status { font-size: 13px; }
+.reset-button { display: block; margin: 20px auto 0; padding: 10px 17px; border: 1px solid #ffffff24; color: #dce6ff; background: transparent; font-size: 12px; }
+footer { padding: 20px 8px 0; text-align: center; color: var(--muted); font-size: 11px; }
+footer p { margin: 4px; }
+footer span { color: #fb7185; }
+.footer-note { opacity: .65; }
+
+/* Celebration screen and CSS-drawn congratulating character */
+.celebration { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 18px; background: #070b18df; backdrop-filter: blur(9px); }
+.hidden { display: none !important; }
+.celebration-card { position: relative; width: min(100%, 390px); padding: 28px 25px 25px; overflow: hidden; text-align: center; border: 1px solid #ffffff24; border-radius: 25px; background: linear-gradient(150deg, #202c4c, #11182c); box-shadow: 0 25px 90px #0009; animation: pop-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.close-button { position: absolute; top: 10px; right: 13px; width: 30px; height: 30px; color: #cbd5e1; background: #ffffff12; font-size: 22px; }
+.character { position: relative; height: 160px; width: 190px; margin: 0 auto 12px; }
+.girl { position: absolute; width: 112px; height: 145px; left: 39px; bottom: 0; animation: cheer 1.2s ease-in-out infinite; }
+.hair { position: absolute; width: 78px; height: 76px; top: 3px; left: 17px; border-radius: 48% 48% 38% 38%; background: #49305e; box-shadow: -10px 14px 0 -2px #49305e, 10px 13px 0 -2px #49305e; }
+.face { position: absolute; z-index: 1; width: 62px; height: 70px; top: 16px; left: 25px; border-radius: 45% 45% 48% 48%; background: #f2bd9e; }
+.eye { position: absolute; top: 30px; width: 5px; height: 7px; border-radius: 50%; background: #33253c; }
+.eye-left { left: 17px; } .eye-right { right: 17px; }
+.smile { position: absolute; left: 25px; top: 43px; width: 13px; height: 7px; border-bottom: 2px solid #a94f62; border-radius: 0 0 12px 12px; }
+.neck { position: absolute; z-index: 0; top: 78px; left: 49px; width: 16px; height: 16px; background: #e8ad91; }
+.body { position: absolute; top: 86px; left: 22px; width: 68px; height: 58px; border-radius: 20px 20px 9px 9px; background: linear-gradient(135deg, #67e8f9, #818cf8); }
+.arm { position: absolute; width: 17px; height: 48px; top: -11px; border-radius: 20px; background: #f2bd9e; transform-origin: 50% 10%; }
+.arm-left { left: -9px; transform: rotate(35deg); animation: wave-left .7s ease-in-out infinite alternate; }
+.arm-right { right: -9px; transform: rotate(-45deg); animation: wave-right .7s ease-in-out infinite alternate; }
+.character-shadow { position: absolute; bottom: -2px; left: 53px; width: 85px; height: 10px; border-radius: 50%; background: #0005; filter: blur(4px); }
+.sparkle { position: absolute; color: var(--gold); font-size: 24px; animation: twinkle 1s ease-in-out infinite alternate; }
+.sparkle-one { top: 25px; left: 9px; } .sparkle-two { top: 48px; right: 5px; animation-delay: .4s; }
+.celebration-card .eyebrow { color: var(--cyan); }
+.celebration-card h2 { margin: 7px 0; font: 700 27px 'Space Grotesk', sans-serif; }
+.celebration-card > p:not(.eyebrow) { margin: 0 auto 17px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.gold-prize { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 15px 0 18px; padding: 12px; border: 1px solid #f8c95c77; border-radius: 14px; color: #ffe7a1; background: linear-gradient(110deg, #8b5a1233, #f8c95c18); text-align: left; animation: gold-glow 1.2s ease-in-out infinite alternate; }
+.coin { display: grid; place-items: center; width: 43px; height: 43px; border: 3px solid #fff0ad; border-radius: 50%; color: #8a5700; background: linear-gradient(135deg, #fff0a6, #e7a92d); font-size: 25px; box-shadow: 0 0 20px #f8c95c77; }
+.gold-prize strong, .gold-prize small { display: block; }
+.gold-prize strong { font-size: 12px; letter-spacing: 1px; }
+.gold-prize small { margin-top: 3px; color: #e8cc83; font-size: 10px; }
+.play-again-button { min-height: 44px; width: 100%; }
+.confetti { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, #f8c95c 2px, transparent 3px), radial-gradient(circle, #67e8f9 2px, transparent 3px), radial-gradient(circle, #c4b5fd 2px, transparent 3px); background-size: 83px 91px, 107px 113px, 131px 79px; animation: confetti-fall 4s linear infinite; opacity: .55; }
+@keyframes pop-in { from { opacity: 0; transform: scale(.82) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes cheer { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes wave-left { to { transform: rotate(65deg); } }
+@keyframes wave-right { to { transform: rotate(-75deg); } }
+@keyframes twinkle { to { transform: scale(1.35) rotate(20deg); opacity: .5; } }
+@keyframes gold-glow { to { box-shadow: 0 0 22px #f8c95c30; } }
+@keyframes confetti-fall { from { background-position: 0 -100px, 20px -130px, 40px -90px; } to { background-position: 0 700px, 20px 650px, 40px 720px; } }
+@media (max-width: 430px) {
+  body { padding: 20px 12px; }
+  .input-row { flex-direction: column; }
+  #guess-button { min-height: 48px; }
+  .stats { gap: 7px; }
+  .stat-box { padding: 11px 8px; }
+  .stat-box strong { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
